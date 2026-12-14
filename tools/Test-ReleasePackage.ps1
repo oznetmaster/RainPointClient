@@ -30,8 +30,10 @@ try {
         $expectedIds = if ($group.targetFramework -eq 'net10.0') { 'MQTTnet' } else { 'MQTTnet,System.Text.Json' }
         if (($dependencies -join ',') -cne $expectedIds) { throw 'Unexpected direct package dependencies.' }
         foreach ($dependency in $group.dependency) {
-            $expected = if ($dependency.id -eq 'MQTTnet') { '4.3.7.1207' } else { '10.0.12' }
-            if ($dependency.version -notin @($expected,"[$expected, )")) { throw 'Dependency version differs from reviewed stable baseline.' }
+            $expected = if ($dependency.id -eq 'MQTTnet') { '4.3.7.1207' } else { '10.0.16' }
+            if ($dependency.version -notin @($expected,"[$expected, )")) {
+                throw "Unexpected $($dependency.id) version for $($group.targetFramework). Expected $expected, found $($dependency.version)."
+            }
         }
     }
     Write-Output "Package contents validated: RainPointClient $Version; both targets, API XML and release documents present."

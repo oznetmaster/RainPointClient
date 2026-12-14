@@ -85,5 +85,5 @@
     "rebooted": false
   },
   "testedCommit": "7f765f76fe281f08ae0d2bdd6f89528c6ce93c4d",
-  "publicationChanges": "The release source adds a README feature summary and corrects the DocFX link to the build guide. Runtime code and dependencies match the tested commit."
+  "publicationChanges": "The release source adds a README feature summary, corrects a DocFX link and updates the package verification baseline to require the tested System.Text.Json 10.0.16 dependency. Runtime code and dependencies match the tested commit."
 }
