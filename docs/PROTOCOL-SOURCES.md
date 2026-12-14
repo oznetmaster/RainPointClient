@@ -1,10 +1,11 @@
 # RainPoint protocol source assessment
 
-Inspected on 23 September 2026 for RainPoint Home / Smart+, specifically HWG023WBRF + HTV345FRF. The account app was confirmed by the owner. Sources describe an unofficial cloud API, not a manufacturer-supported SDK contract.
+Initial inspection on 23 September 2026 covered RainPoint Home / Smart+, specifically HWG023WBRF + HTV345FRF. The account app was confirmed by the owner. The December drift audit added the separate aiorainpoint protocol reference. These sources describe the RainPoint cloud protocol.
 
 | Source | Inspected commit | Role and limits |
 | --- | --- | --- |
-| [funkadelic/ha-rainpoint](https://github.com/funkadelic/ha-rainpoint) | `3b1492c62b70e6c194348bbfe68f58cc5920b568` | Primary reference: RainPoint appCode 2; HTTP authentication/control; structural binary record decoding; product catalog with HTV345FRF model code 37 and three CTL_WATER ports; detailed decoder/session tests. Its device list marks this timer as capture-derived rather than hardware-verified. |
+| [funkadelic/aiorainpoint](https://github.com/funkadelic/aiorainpoint/tree/9600eb58bb65c94c4e87e72dec6d1ae67ecb6fbc) | `9600eb58bb65c94c4e87e72dec6d1ae67ecb6fbc` (1.1.0) | Current protocol project to track for drift. Its HTV213FRF capture and battery flag tests establish `3` as too low to operate. The flag is a condition code with no measured charge percentage. |
+| [funkadelic/ha-rainpoint](https://github.com/funkadelic/ha-rainpoint) | `3b1492c62b70e6c194348bbfe68f58cc5920b568` | Historical reference before the protocol split: RainPoint appCode 2; HTTP authentication/control; structural binary record decoding; product catalog with HTV345FRF model code 37 and three CTL_WATER ports; detailed decoder/session tests. Its device list marks this timer as capture-derived rather than hardware-verified. |
 | [brettmeyerowitz/homeassistant-homgar](https://github.com/brettmeyerowitz/homeassistant-homgar) | `0897690ea542bd61e4a58baf70b7962f53bfa0df` | Cross-check for broader device support, app identifiers, cloud requests and duration units. Includes MQTT and a refresh endpoint, but its refresh path assumes a seven-day expiry, so that behavior is not adopted without validation. |
 | [Remboooo/homgarapi](https://github.com/Remboooo/homgarapi) | `47841c3e686cabc97be6271dcb2d979bb59b82e6` | Original standalone library, useful for discovery and older status conventions. Its documented proof-of-concept scope lacks the newer control/model coverage needed here. |
 | [macher91/homgar-homeassistant](https://github.com/macher91/homgar-homeassistant) | `52786d05f6f048ca7d390abe1b2301a726e90001` | Additional MQTT and multi-zone reference. Useful later for weather/sensor devices; not the primary starting point for this timer. |

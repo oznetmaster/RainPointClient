@@ -12,21 +12,23 @@ namespace RainPointClient.Tests;
 [TestFixture]
 public sealed class TimerFeedbackTests
 	{
-	[TestCase ("01", false)]
-	[TestCase ("02", true)]
-	[TestCase ("00", null)]
-	[TestCase ("03", null)]
-	[TestCase ("FF", null)]
-	public void BatteryConditionMappingDoesNotInventPercentages (string value, bool? expected)
+	[TestCase ("01", RainPointBatteryCondition.Normal, false)]
+	[TestCase ("02", RainPointBatteryCondition.Low, true)]
+	[TestCase ("03", RainPointBatteryCondition.TooLowToOperate, true)]
+	[TestCase ("00", null, null)]
+	[TestCase ("FF", null, null)]
+	public void BatteryConditionPreservesReportedSeverity (string value, RainPointBatteryCondition? condition, bool? low)
 		{
 		RainPointTimerStatus status = TimerDecoder.Decode (1, 3, "11#18DC" + value, null);
-		Assert.That (status.IsBatteryLow, Is.EqualTo (expected));
+		Assert.That (status.BatteryCondition, Is.EqualTo (condition));
+		Assert.That (status.IsBatteryLow, Is.EqualTo (low));
 		}
 
 	[Test]
 	public void AbsentBatteryAndAlarmRemainUnknown ()
 		{
 		RainPointTimerStatus status = TimerDecoder.Decode (1, 3, "11#19D800", null);
+		Assert.That (status.BatteryCondition, Is.Null);
 		Assert.That (status.IsBatteryLow, Is.Null);
 		Assert.That (status.Zones[0].AlarmCode, Is.Null);
 		Assert.That (status.ReportedAtLocal, Is.Null);

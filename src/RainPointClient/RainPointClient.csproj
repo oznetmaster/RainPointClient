@@ -9,7 +9,7 @@
     <RepositoryUrl>https://github.com/oznetmaster/RainPointClient</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/oznetmaster/RainPointClient</PackageProjectUrl>
-    <PackageReleaseNotes>https://github.com/oznetmaster/RainPointClient/blob/v1.2.2/release-notes/v1.2.2.md</PackageReleaseNotes>
+    <PackageReleaseNotes>https://github.com/oznetmaster/RainPointClient/blob/v1.3.0/release-notes/v1.3.0.md</PackageReleaseNotes>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <Authors>Neil Colvin</Authors>
@@ -19,7 +19,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="System.Text.Json" Version="10.0.12" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
     <PackageReference Include="MQTTnet" Version="4.3.7.1207" />
     <EmbeddedResource Include="Protocol/AliyunIoTRoot.pem" />
     <InternalsVisibleTo Include="RainPointClient.Tests" />

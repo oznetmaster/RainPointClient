@@ -418,10 +418,24 @@ public sealed class RainPointTimerStatus
 		get;
 		}
 
-	/// <summary>Upstream condition mapping: 1 is normal, 2 is low; other codes are unknown.</summary>
-	/// <remarks>Based on related HTV hardware; not a measured charge percentage.</remarks>
-	/// <value>Upstream condition mapping: 1 is normal, 2 is low; other codes are unknown.</value>
-	public bool? IsBatteryLow => BatteryConditionCode switch { 1 => false, 2 => true, _ => null };
+	/// <summary>Gets the battery condition decoded from the reported protocol flag.</summary>
+	/// <value>The reported condition, or null when the flag is missing or unrecognized.</value>
+	public RainPointBatteryCondition? BatteryCondition => BatteryConditionCode switch
+		{
+		1 => RainPointBatteryCondition.Normal,
+		2 => RainPointBatteryCondition.Low,
+		3 => RainPointBatteryCondition.TooLowToOperate,
+		_ => null
+		};
+
+	/// <summary>Gets whether the device reports a low or critical battery.</summary>
+	/// <value>True for low or too low to operate, false for normal, or null when unknown.</value>
+	public bool? IsBatteryLow => BatteryCondition switch
+		{
+		RainPointBatteryCondition.Normal => false,
+		RainPointBatteryCondition.Low or RainPointBatteryCondition.TooLowToOperate => true,
+		_ => null
+		};
 
 	/// <summary>Device-reported local wall-clock time, with unspecified timezone; not receipt time.</summary>
 	/// <value>Device-reported local wall-clock time, with unspecified timezone; not receipt time.</value>
@@ -436,6 +450,17 @@ public sealed class RainPointTimerStatus
 		{
 		get;
 		}
+	}
+
+/// <summary>Battery condition reported by the timer.</summary>
+public enum RainPointBatteryCondition
+	{
+	/// <summary>The device reports normal battery condition.</summary>
+	Normal = 1,
+	/// <summary>The device reports a low battery.</summary>
+	Low = 2,
+	/// <summary>The device reports that its battery is too low to operate.</summary>
+	TooLowToOperate = 3
 	}
 
 /// <summary>Reported irrigation program state, including the cycle-and-soak pause. This is not independent physical valve feedback.</summary>

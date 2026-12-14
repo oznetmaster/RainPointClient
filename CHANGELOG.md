@@ -1,8 +1,12 @@
 # Changelog
 
-## Unreleased
+## [1.3.0](https://github.com/oznetmaster/RainPointClient/releases/tag/v1.3.0) — 2026-12-14
 
-- Future binary library releases include separate portable-PDB symbol packages on GitHub and NuGet, verified against the matching Release DLLs for each framework.
+- Expose `RainPointTimerStatus.BatteryCondition` and decode timer battery flag `3` as `TooLowToOperate`. The existing `IsBatteryLow` property reports this flag as low.
+- Update System.Text.Json to 10.0.16.
+- Publish matching portable PDBs in a separate symbol package on GitHub and NuGet.
+
+See the [release notes](release-notes/v1.3.0.md).
 
 ## [1.2.2](https://github.com/oznetmaster/RainPointClient/releases/tag/v1.2.2) — 2026-11-10
 

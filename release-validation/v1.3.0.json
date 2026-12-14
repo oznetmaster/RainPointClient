@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "version": "1.3.0",
+  "completedUtc": "2026-12-14T03:38:18.2035110Z",
+  "sourceBaseCommit": "a8a196672ea8a6ceaceb2a13e0a48d81fc41d721",
+  "sourceFileHashEncoding": "UTF-8 without BOM, LF line endings",
+  "systemTextJson": "10.0.16",
+  "validatedSourceFiles": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "B83604D6B2A4A97E85EF1E2877705A619A71C037033F1452AF3EC0A81D40C4D9"
+    },
+    {
+      "path": "src/RainPointClient/Models.cs",
+      "sha256": "EA9713F8D7F7CB7F3D54490A2FBB9646C547AE37E5C1CF5AE00BBA8211BBC72A"
+    },
+    {
+      "path": "src/RainPointClient/RainPointClient.csproj",
+      "sha256": "7FEDEDBC533DB5E745187F22D7C074605B1EC3C35C5FCD47F95AFCCFA6551014"
+    },
+    {
+      "path": "tests/RainPointClient.Tests/TimerFeedbackTests.cs",
+      "sha256": "CDC247610BC9B7B28FC34A1D60E4C7B3CEC7B36FA2D324135E8F73AD5EE68116"
+    }
+  ],
+  "workstation": [
+    {
+      "framework": "net472",
+      "configuration": "Debug",
+      "passed": 1400,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": [
+        "0554E9A99D42B1237B49C77F3A52236ACEE34647DE5C02ED08724C36F62C5E31"
+      ]
+    },
+    {
+      "framework": "net10.0",
+      "configuration": "Debug",
+      "passed": 1400,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": [
+        "E19732175585D7756E81F19D5796041E9F7B0A45DE23B61CC541A0A2186735B9"
+      ]
+    },
+    {
+      "framework": "net472",
+      "configuration": "Release",
+      "passed": 1400,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": [
+        "D8A13EF8E0C9DAC24D8721401FD20D69A54DE4732D12D717E9A80E5A95A894AA"
+      ]
+    },
+    {
+      "framework": "net10.0",
+      "configuration": "Release",
+      "passed": 1400,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": [
+        "1D9E00B30E7E74682680071D7BDC1ACC79860855D69B0CD711610F31440E3603"
+      ]
+    }
+  ],
+  "processor": {
+    "runtime": "Crestron processor Mono",
+    "framework": "net472",
+    "configuration": "Debug",
+    "selectedPassed": 11,
+    "aggregatePassed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Focused offline regressions using a merged temporary test host and simulated protocol responses",
+    "testReportSha256": "8FFF73339D2554E7650DC65BE907E4B290F974C69E1A5BC548C6376F2D53C88C",
+    "testPackageSha256": "0A09E3CF36EB5FD2B584F6614D72405C650477956D9B8216B5CB536F0D73CBBD",
+    "configurationPreserved": true,
+    "pairingsPreserved": true,
+    "temporaryInstanceRemoved": true,
+    "temporaryPackageRemoved": true,
+    "leaseReleased": true,
+    "cachedCatalogueEntryRetained": true,
+    "rebooted": false
+  }
+}
