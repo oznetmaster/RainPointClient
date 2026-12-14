@@ -112,6 +112,10 @@ Test package **1.0.0** uses **NUnit 5.0.0**. It is independent of the product ve
 
 Validated on 1 October 2026: 1399 offline cases passed in each of two runs from the packaged assembly on Windows. All suite identities were checked against source discovery. Live/manual tests and execution on the processor were not repeated during this migration; earlier hardware results do not certify this new package.
 
+## Changes in 1.3.0
+
+Timer status now exposes `BatteryCondition`. A timer reporting battery code 3 is `TooLowToOperate` and reports low battery through `IsBatteryLow`. See the [1.3.0 release notes](release-notes/v1.3.0.md).
+
 ## Changes in 1.2.2
 
 Timer configuration edits serialize the complete revalidation and full-record write across zones and snapshots. A queued edit based on older configuration is rejected before submission; read the timer again before editing. A session change during validation also rejects the edit. Commands are not automatically replayed, and cloud acceptance is not physical-device confirmation.
@@ -120,4 +124,4 @@ Release packaging and publication use the [shared publication component](https:/
 
 ## Debugging NuGet packages
 
-The release workflow publishes matching portable debugging symbols as separate `.snupkg` files on GitHub and NuGet's symbol server. They are optional debugger downloads and do not enlarge the normal library package or enable runtime logging. This policy applies to releases built with the updated workflow; earlier versions may not include symbols. See [the build documentation](build/README.md#symbol-packages) and [Microsoft's symbol-server setup](https://learn.microsoft.com/en-us/nuget/create-packages/symbol-packages-snupkg#nugetorg-symbol-server).
+The release workflow publishes matching portable debugging symbols as separate `.snupkg` files on GitHub and NuGet's symbol server. They are optional debugger downloads and do not enlarge the normal library package or enable runtime logging. This policy applies to releases built with the updated workflow; earlier versions may not include symbols. See [the build documentation](https://github.com/oznetmaster/RainPointClient/blob/main/build/README.md#symbol-packages) and [Microsoft's symbol-server setup](https://learn.microsoft.com/en-us/nuget/create-packages/symbol-packages-snupkg#nugetorg-symbol-server).

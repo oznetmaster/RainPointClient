@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "1.3.0",
-  "completedUtc": "2026-12-14T03:38:18.2035110Z",
+  "completedUtc": "2026-12-14T03:38:18.203511Z",
   "sourceBaseCommit": "a8a196672ea8a6ceaceb2a13e0a48d81fc41d721",
   "sourceFileHashEncoding": "UTF-8 without BOM, LF line endings",
   "systemTextJson": "10.0.16",
@@ -83,5 +83,7 @@
     "leaseReleased": true,
     "cachedCatalogueEntryRetained": true,
     "rebooted": false
-  }
+  },
+  "testedCommit": "7f765f76fe281f08ae0d2bdd6f89528c6ce93c4d",
+  "publicationChanges": "The release source adds a README feature summary and corrects the DocFX link to the build guide. Runtime code and dependencies match the tested commit."
 }
