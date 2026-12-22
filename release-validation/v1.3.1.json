@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "version": "1.3.1",
+  "completedUtc": "2026-12-22T16:26:37.5620722Z",
+  "sourceBaseCommit": "42abdafa41ef0f85d484f74d34f38463e8bd39d6",
+  "sourceFileHashEncoding": "UTF-8 without BOM, LF line endings",
+  "systemTextJson": "10.0.16",
+  "validatedSourceFiles": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "AE7A346397A728E407951FB2C2E178CD4CD99045145E716BD20C07513E59419A"
+    },
+    {
+      "path": "src/RainPointClient/MonitorModels.cs",
+      "sha256": "14755A43142186F2E06F06DBE81305B1BD2C818F7262338EBF71D30C73AF6277"
+    },
+    {
+      "path": "src/RainPointClient/Protocol/ObserverModels.cs",
+      "sha256": "580B72A58CD64782AD8E21A5CB5A769522A1DCF9CE41048E1DC0A7F043D1DE89"
+    },
+    {
+      "path": "src/RainPointClient/RainPointClient.csproj",
+      "sha256": "679AE746CDAF95B7C8241E3E05137C721CD242C4467B9DC8A2A4D2AB38A0E07F"
+    },
+    {
+      "path": "src/RainPointClient/RainPointMonitor.cs",
+      "sha256": "2C4E9D81A6675C5716C7C1E1C7B73A021C7C2871A6447E862F974FB2AEAB03B7"
+    },
+    {
+      "path": "tests/RainPointClient.Tests/DashboardTests.cs",
+      "sha256": "096B6C1A3C3B1C4FE96F599BF08A5324E0F6A356B8F7051CC83BE65F4F5D0945"
+    },
+    {
+      "path": "tests/RainPointClient.Tests/MonitorTests.cs",
+      "sha256": "A38CCA335D20C20C34339E732026572A3072495DB0FFEF9FD371458F7074D021"
+    }
+  ],
+  "workstation": [
+    {
+      "framework": "net472",
+      "configuration": "Debug",
+      "passed": 1401,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "C249C95FA9C943BF1EFF4CDB3A13320664BB978947A82A657098E94A32277A85"
+    },
+    {
+      "framework": "net10.0",
+      "configuration": "Debug",
+      "passed": 1401,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "B221A2561A592BA91E7785FF21E3977EB30EC44F61391724180C6EED980FBCC7"
+    },
+    {
+      "framework": "net472",
+      "configuration": "Release",
+      "passed": 1401,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "FA9679965A82FF79CD0AEFC80839FAC1AE6832C109BC1966C956E710FD49F51C"
+    },
+    {
+      "framework": "net10.0",
+      "configuration": "Release",
+      "passed": 1401,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "5204201C769769C25C9BEFF2AD53EA69FE33D14B17269A5AA263BC937668B309"
+    }
+  ],
+  "desktop": [
+    {
+      "framework": "net472",
+      "configuration": "Debug",
+      "passed": 87,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "BA213A4141F7E0954911F790F447DA76D6AC40640643A2BBDD7CE96E29D6F90A"
+    },
+    {
+      "framework": "net10.0-windows",
+      "configuration": "Debug",
+      "passed": 87,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "5BE87A412F906BDD587273D426531EF9681181F30E7F04DC8772AB97FDA1E26F"
+    },
+    {
+      "framework": "net472",
+      "configuration": "Release",
+      "passed": 87,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "344D968339E0BEC5523596BA9CBC5958F6601C6B1CCD2760CC0312A9761960BF"
+    },
+    {
+      "framework": "net10.0-windows",
+      "configuration": "Release",
+      "passed": 87,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "534616A588185DB67A8B6C40E31C0E5144C7A62D4F4E4889715D841A8CD6C60A"
+    }
+  ],
+  "processor": {
+    "runtime": "processor Mono",
+    "framework": "net472",
+    "configuration": "Debug",
+    "selectedPassed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Monitor regression suite using a merged temporary host and simulated responses",
+    "testReportSha256": "58D3C4A9E881298E8BEF0A55B31E9851654CB7D329508B33328C2247FFB729AF",
+    "testPackageSha256": "D64C16A14AE7E8AA758BF26512F856348659108ED649F22AC52FDE7B457BADB3",
+    "configurationPreserved": true,
+    "pairingsPreserved": true,
+    "temporaryInstanceRemoved": true,
+    "temporaryPackageRemoved": true,
+    "leaseReleased": true,
+    "cachedCatalogueEntryRetained": true,
+    "rebooted": false
+  },
+  "endurance": {
+    "durationSeconds": 3600,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "enablePush": false,
+    "pollIntervalSeconds": 60,
+    "successfulRegistrations": 8,
+    "successfulRestPolls": 60,
+    "requestFailures": 0,
+    "timerDataChangeObserved": false,
+    "scope": "Live authenticated polling and subscription renewal with separate test account; idle timer status did not change; no watering commands",
+    "testReportSha256": "347B072F241B022A118DDF7EEA832B5D86F224E7593AEFA801F07219098933A2",
+    "progressReportSha256": "DDC4E8C2F7CC4CCC2EEAFC2EBADA360A10887CF62A8A3BBA2ED05EB72FF9352F"
+  },
+  "priorEnduranceAttempt": "Stopped after three minutes because a strict per-minute poll-count assertion failed despite a reading less than two minutes old. Rolling freshness and success-count assertions then passed for a new full hour.",
+  "packageStaging": "Shared release-assets task and package validation passed."
+}

@@ -24,7 +24,7 @@ finally
 
 Event handlers run on background threads: post UI work and return promptly. Never block an event handler waiting for `StopAsync`. Consumer handler exceptions are isolated. Parallel callbacks can arrive out of order; a consumer should accept only increasing `Revision` values within the same monitor instance. `Current` is the latest merged snapshot.
 
-`RefreshAsync` requests an immediate serialized poll while the monitor runs. Stopping cancels and joins the MQTT connection and active reads. Await stop before changing accounts, signing out or disposing the client. To monitor another hub, stop the old instance and create a new one. `EnablePush = false` selects polling only.
+`RefreshAsync` requests an immediate serialized poll while the monitor runs. Stopping cancels and joins the MQTT connection and active reads. Await stop before changing accounts, signing out or disposing the client. To monitor another hub, stop the old instance and create a new one. `EnablePush = false` selects polling only. Starting with 1.3.1, the monitor independently renews the hub cloud status subscription while polling; no MQTT connection is opened. Registration retries and reported expiry do not alter the configured REST polling interval.
 
 ### Optional polling suppression (1.1.0)
 

@@ -210,10 +210,10 @@ public sealed class RainPointMonitor
 		try
 			{
 			Task poll = PollLoopAsync (token);
-			Task push = _enablePush ? PushLoopAsync (token) : Task.Delay (Timeout.Infinite, token);
-			await Task.WhenAny (poll, push).ConfigureAwait (false);
+			Task subscription = _enablePush ? PushLoopAsync (token) : StatusSubscriptionLoopAsync (token);
+			await Task.WhenAny (poll, subscription).ConfigureAwait (false);
 			_stop!.Cancel ();
-			await Task.WhenAll (poll, push).ConfigureAwait (false);
+			await Task.WhenAll (poll, subscription).ConfigureAwait (false);
 			}
 		catch (OperationCanceledException) when (token.IsCancellationRequested) { }
 		finally
@@ -254,6 +254,40 @@ public sealed class RainPointMonitor
 					wait = retry;
 				}
 			await _delay (wait, token).ConfigureAwait (false);
+			}
+		}
+
+	private async Task StatusSubscriptionLoopAsync (CancellationToken token)
+		{
+		int failures = 0;
+		while (!token.IsCancellationRequested)
+			{
+			if (!_client.HasValidSession)
+				{
+				await _delay (TimeSpan.FromSeconds (30), token).ConfigureAwait (false);
+				continue;
+				}
+			try
+				{
+				// The cloud stops updating REST status when a hub has no recent status subscription.
+				// Keep it registered without opening an MQTT connection or altering the poll interval.
+				ObserverCredentials registration = await _client.GetObserverAsync (_hub, token, requireMqttCredentials: false).ConfigureAwait (false);
+				DateTimeOffset renewAt = _now () + RenewalDelay (registration, _now ());
+				failures = 0;
+				while (_client.HasValidSession && ReferenceEquals (registration.SessionIdentity, _client.SessionIdentity))
+					{
+					TimeSpan remaining = renewAt - _now ();
+					if (remaining <= TimeSpan.Zero)
+						break;
+					await _delay (remaining < TimeSpan.FromSeconds (30) ? remaining : TimeSpan.FromSeconds (30), token).ConfigureAwait (false);
+					}
+				}
+			catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
+			catch (Exception error) when (error is RainPointException or HttpRequestException or OperationCanceledException or InvalidOperationException)
+				{
+				failures = Math.Min (failures + 1, 5);
+				await _delay (SubscriptionRetryDelay (failures, (error as RainPointException)?.RetryAfter), token).ConfigureAwait (false);
+				}
 			}
 		}
 
@@ -315,11 +349,16 @@ public sealed class RainPointMonitor
 				retryAfter = (error as RainPointException)?.RetryAfter;
 				}
 			// Includes clean remote disconnects: a broker that immediately closes must not cause a hot loop.
-			double seconds = Math.Min (120, 5 * Math.Pow (2, failures)) * (0.8 + _jitter.NextDouble () * 0.4);
-			if (retryAfter.HasValue)
-				seconds = Math.Max (seconds, Math.Min (86400, retryAfter.Value.TotalSeconds));
-			await _delay (TimeSpan.FromSeconds (seconds), token).ConfigureAwait (false);
+			await _delay (SubscriptionRetryDelay (failures, retryAfter), token).ConfigureAwait (false);
 			}
+		}
+
+	private TimeSpan SubscriptionRetryDelay (int failures, TimeSpan? retryAfter)
+		{
+		double seconds = Math.Min (120, 5 * Math.Pow (2, failures)) * (0.8 + _jitter.NextDouble () * 0.4);
+		if (retryAfter.HasValue)
+			seconds = Math.Max (seconds, Math.Min (86400, retryAfter.Value.TotalSeconds));
+		return TimeSpan.FromSeconds (seconds);
 		}
 
 	/// <summary>

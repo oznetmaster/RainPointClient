@@ -315,6 +315,7 @@ public sealed class DashboardTests
 		{
 		await SelectTimerAsync ();
 		_handler.Reply (Status);
+		_handler.Reply ("""{"code":0,"data":{}}""");
 		System.Collections.Concurrent.ConcurrentQueue<Action> pending = new ();
 		TaskCompletionSource<bool> queued = new (TaskCreationOptions.RunContinuationsAsynchronously);
 		await _dashboard.StartMonitoringAsync (action => { pending.Enqueue (action); queued.TrySetResult (true); }, new RainPointMonitorOptions { EnablePush = false });

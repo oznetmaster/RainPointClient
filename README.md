@@ -112,6 +112,10 @@ Test package **1.0.0** uses **NUnit 5.0.0**. It is independent of the product ve
 
 Validated on 1 October 2026: 1399 offline cases passed in each of two runs from the packaged assembly on Windows. All suite identities were checked against source discovery. Live/manual tests and execution on the processor were not repeated during this migration; earlier hardware results do not certify this new package.
 
+## Changes in 1.3.1
+
+Polling-only monitoring now maintains the hub's cloud status subscription even when MQTT is disabled. See the [1.3.1 release notes](release-notes/v1.3.1.md).
+
 ## Changes in 1.3.0
 
 Timer status now exposes `BatteryCondition`. A timer reporting battery code 3 is `TooLowToOperate` and reports low battery through `IsBatteryLow`. See the [1.3.0 release notes](release-notes/v1.3.0.md).

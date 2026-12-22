@@ -142,10 +142,11 @@ namespace RainPointClient
 		/// </summary>
 		/// <param name="hub">A hub discovered through its home in the current account; its child list identifies valid RF addresses and models.</param>
 		/// <param name="token">Cancellation for this operation.</param>
+		/// <param name="requireMqttCredentials">Whether usable MQTT credentials must be returned.</param>
 		/// <returns>A task containing the typed observer credentials result.</returns>
 		/// <exception cref="System.ArgumentException">Discover the hub through its home first.</exception>
 		/// <exception cref="RainPointException">The cloud omitted required observer credentials.</exception>
-		internal async Task<Protocol.ObserverCredentials> GetObserverAsync (RainPointHub hub, CancellationToken token)
+		internal async Task<Protocol.ObserverCredentials> GetObserverAsync (RainPointHub hub, CancellationToken token, bool requireMqttCredentials = true)
 			{
 			ValidateHub (hub);
 			if (hub.HomeId <= 0)
@@ -167,7 +168,7 @@ namespace RainPointClient
 			Protocol.ApiResult<Protocol.ObserverCredentials> result = await SendAsync<Protocol.ObserverRequest, Protocol.ApiResult<Protocol.ObserverCredentials>> (
 				 HttpMethod.Post, "app/device/subscribeStatus", request, session, token).ConfigureAwait (false);
 			CheckResult (result, session);
-			Protocol.ObserverCredentials response = RequireData (result);
+			Protocol.ObserverCredentials response = requireMqttCredentials ? RequireData (result) : result.Data ?? new Protocol.ObserverCredentials ();
 			// An account registration may return just expiry/status versions. Connect with the
 			// account identity used in userInfo, rather than a hub's temporary status observer.
 			Protocol.ObserverCredentials credentials = session.Observer is null ? response : new Protocol.ObserverCredentials
@@ -177,8 +178,8 @@ namespace RainPointClient
 				DeviceSecret = session.Observer.DeviceSecret,
 				ExpiresAt = response.ExpiresAt
 				};
-			if (string.IsNullOrWhiteSpace (credentials.DeviceName) || string.IsNullOrWhiteSpace (credentials.ProductKey)
-				 || string.IsNullOrWhiteSpace (credentials.DeviceSecret))
+			if (requireMqttCredentials && (string.IsNullOrWhiteSpace (credentials.DeviceName) || string.IsNullOrWhiteSpace (credentials.ProductKey)
+				 || string.IsNullOrWhiteSpace (credentials.DeviceSecret)))
 				throw new RainPointException ("The cloud omitted required observer credentials.");
 			credentials.SessionIdentity = session;
 			return credentials;

@@ -175,6 +175,7 @@ public sealed class RainPointMonitorOptions
 	/// <summary>
 	/// Gets or sets whether to connect the MQTT observer; defaults to true.
 	/// </summary>
+	/// <remarks>When false, the monitor still renews the hub's cloud status subscription so REST readings stay current.</remarks>
 	/// <value>Whether to connect the MQTT observer; defaults to true.</value>
 	public bool EnablePush { get; set; } = true;
 	/// <summary>When false, automatic REST reads run at startup, after each MQTT connection, and while live updates are unavailable. Manual refresh remains available.</summary>

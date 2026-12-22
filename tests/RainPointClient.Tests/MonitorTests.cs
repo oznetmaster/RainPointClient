@@ -184,11 +184,13 @@ public sealed class MonitorTests
 	public async Task StopCancelsAndDrainsConcurrentManualRefresh ()
 		{
 		_handler.Reply (Poll);
+		_handler.Reply (Observer);
 		TaskCompletionSource<bool> initial = new (TaskCreationOptions.RunContinuationsAsynchronously);
-		_monitor = new RainPointMonitor (_client, PushTests.Hub (), new RainPointMonitorOptions { EnablePush = false }, new FakeTransport (),
-			 (_, token) => { initial.TrySetResult (true); return Task.Delay (Timeout.Infinite, token); }, () => PushTests.Now);
+		TaskCompletionSource<bool> registered = new (TaskCreationOptions.RunContinuationsAsynchronously);
+		_monitor = new RainPointMonitor (_client, PushTests.Hub (), new RainPointMonitorOptions { EnablePush = false, PollInterval = TimeSpan.FromSeconds (37) }, new FakeTransport (),
+			 (wait, token) => { (wait == TimeSpan.FromSeconds (37) ? initial : registered).TrySetResult (true); return Task.Delay (Timeout.Infinite, token); }, () => PushTests.Now);
 		_ = _monitor.RunAsync ();
-		await Within (initial.Task);
+		await Within (Task.WhenAll (initial.Task, registered.Task));
 		TaskCompletionSource<bool> reading = new (TaskCreationOptions.RunContinuationsAsynchronously);
 		_handler.Steps.Enqueue (async (_, token) =>
 		{
@@ -209,8 +211,9 @@ public sealed class MonitorTests
 		{
 		TaskCompletionSource<TimeSpan> waited = new (TaskCreationOptions.RunContinuationsAsynchronously);
 		_handler.Steps.Enqueue ((_, _) => throw new RainPointException ("Throttled", retryAfter: TimeSpan.FromSeconds (120)));
+		_handler.Reply (Observer);
 		_monitor = new RainPointMonitor (_client, PushTests.Hub (), new RainPointMonitorOptions { EnablePush = false }, new FakeTransport (),
-			 (delay, token) => { waited.TrySetResult (delay); return Task.Delay (Timeout.Infinite, token); }, () => PushTests.Now);
+			 (delay, token) => { if (delay > TimeSpan.FromSeconds (30)) waited.TrySetResult (delay); return Task.Delay (Timeout.Infinite, token); }, () => PushTests.Now);
 		_ = _monitor.RunAsync ();
 		await Within (waited.Task);
 		Assert.That (await waited.Task, Is.EqualTo (TimeSpan.FromSeconds (120)));
@@ -273,15 +276,51 @@ public sealed class MonitorTests
 	public async Task RecoveryOnlyModePollsWhenPushIsDisabled ()
 		{
 		_handler.Reply (Poll);
+		_handler.Reply (Observer);
 		using PollSteps steps = new ();
-		_monitor = new RainPointMonitor (_client, PushTests.Hub (), new RainPointMonitorOptions { PollInterval = TimeSpan.FromSeconds (37), PollWhilePushConnected = false, EnablePush = false }, new FakeTransport (), steps.Delay, () => PushTests.Now);
+		TaskCompletionSource<bool> registered = new (TaskCreationOptions.RunContinuationsAsynchronously);
+		_monitor = new RainPointMonitor (_client, PushTests.Hub (), new RainPointMonitorOptions { PollInterval = TimeSpan.FromSeconds (37), PollWhilePushConnected = false, EnablePush = false }, new FakeTransport (),
+			 (wait, token) => { if (wait != TimeSpan.FromSeconds (37)) registered.TrySetResult (true); return steps.Delay (wait, token); }, () => PushTests.Now);
 		_ = _monitor.RunAsync ();
 		await Within (steps.Entered.WaitAsync ());
+		await Within (registered.Task);
 		_handler.Reply (Poll);
 		await steps.Advance ();
-		Assert.That (_handler.Requests.Count, Is.EqualTo (3));
+		Assert.That (_handler.Requests.Count, Is.EqualTo (4));
 		Assert.That (_monitor.LiveUpdatesAvailable, Is.False);
 		await _monitor.StopAsync ();
+		}
+
+	[Test]
+	public async Task PollingOnlyRenewalSurvivesFailureAndMissingCredentialsAcrossAnHour ()
+		{
+		_handler.Reply (Poll);
+		_handler.Steps.Enqueue ((_, _) => throw new RainPointException ("Throttled", retryAfter: TimeSpan.FromSeconds (120)));
+		for (int i = 0; i < 9; i++)
+			_handler.Reply (i % 2 == 0 ? """{"code":0,"data":{}}""" : """{"code":0}""");
+		FakeTransport transport = new ();
+		DateTimeOffset now = PushTests.Now;
+		TaskCompletionSource<bool> elapsed = new (TaskCreationOptions.RunContinuationsAsynchronously);
+		_monitor = new RainPointMonitor (_client, PushTests.Hub (), new RainPointMonitorOptions { EnablePush = false, PollInterval = TimeSpan.FromHours (1) }, transport,
+			(wait, token) =>
+				{
+				if (wait == TimeSpan.FromHours (1))
+					return Task.Delay (Timeout.Infinite, token);
+				if (now == PushTests.Now)
+					Assert.That (wait, Is.EqualTo (TimeSpan.FromSeconds (120)));
+				now += wait;
+				if (now - PushTests.Now < TimeSpan.FromHours (1))
+					return Task.CompletedTask;
+				elapsed.TrySetResult (true);
+				return Task.Delay (Timeout.Infinite, token);
+				}, () => now);
+		_ = _monitor.RunAsync ();
+		await Within (elapsed.Task);
+		await _monitor.StopAsync ();
+		Assert.That (_handler.Requests.Count (request => request.Path == "/app/device/subscribeStatus"), Is.GreaterThanOrEqualTo (8));
+		Assert.That (transport.Started.Task.IsCompleted, Is.False);
+		Assert.That (_monitor.LiveUpdatesAvailable, Is.False);
+		Assert.That (_monitor.Current!.Status.Timers.Single ().Availability, Is.EqualTo (TimerReadingAvailability.Decoded));
 		}
 
 	[Test]

@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.1](https://github.com/oznetmaster/RainPointClient/releases/tag/v1.3.1) — 2026-12-22
+
+- Renew the cloud status subscription when MQTT push is disabled, independently of the REST polling interval. Retry unsuccessful registrations and handle missing MQTT credentials or expiry without halting polling.
+
+See the [release notes](release-notes/v1.3.1.md).
+
 ## [1.3.0](https://github.com/oznetmaster/RainPointClient/releases/tag/v1.3.0) — 2026-12-14
 
 - Expose `RainPointTimerStatus.BatteryCondition` and decode timer battery flag `3` as `TooLowToOperate`. The existing `IsBatteryLow` property reports this flag as low.
